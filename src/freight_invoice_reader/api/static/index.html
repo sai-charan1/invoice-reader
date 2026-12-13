@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freight invoice reader</title>
+  <meta name="description" content="Read carrier invoices and rate confirmations and see which line each value came from.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2312263A'/%3E%3Crect x='6' y='8' width='20' height='4' fill='%23EEF4EA'/%3E%3Crect x='6' y='14' width='20' height='4' fill='%23FFC20E'/%3E%3Crect x='6' y='20' width='20' height='4' fill='%23EEF4EA'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 class="mark">Freight invoice reader</h1>
+    <p class="ocr" id="ocr" hidden></p>
+    <div class="bar-actions">
+      <button type="button" class="btn" id="add">Add files</button>
+      <button type="button" class="btn btn-primary" id="download" disabled>Download spreadsheet</button>
+    </div>
+  </header>
+
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+  <input type="file" id="picker" multiple accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,application/pdf,image/png,image/jpeg,image/tiff" hidden>
+
+  <main class="desk" id="desk">
+    <nav class="files" aria-label="Files" id="files-nav">
+      <ul id="files" class="file-list"></ul>
+    </nav>
+
+    <section class="paper-wrap" aria-label="Document">
+      <div class="paper" id="paper" tabindex="-1">
+        <div class="feed feed-left" aria-hidden="true"></div>
+        <div class="sheet" id="sheet"></div>
+        <div class="feed feed-right" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <aside class="ledger" aria-label="What was read" id="ledger"></aside>
+  </main>
+
+  <svg class="trace" id="trace" aria-hidden="true"></svg>
+  <div class="veil" id="veil" hidden><p>Drop to read</p></div>
+
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
