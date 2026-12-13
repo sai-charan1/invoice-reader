@@ -106,3 +106,13 @@ def test_narrow_screen_stacks_without_sideways_scroll(page: Page) -> None:
     expect(page.locator("#ledger")).to_be_visible()
     overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     assert overflow <= 0
+
+
+def test_keyboard_focus_ring_is_visible(page: Page) -> None:
+    page.get_by_role("button", name="Read a sample invoice").click()
+    page.locator(".row", has_text="Total").first.focus()
+    ring = page.evaluate(
+        "() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, s.boxShadow]; }"
+    )
+    assert ring[0] != "none"
+    assert ring[1] != "none"

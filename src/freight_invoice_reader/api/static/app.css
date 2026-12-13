@@ -48,8 +48,8 @@ body {
 .bar .btn-primary { color: var(--ink); }
 .btn-primary:hover:not(:disabled) { background: #ffd24a; }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-:where(.btn, .file, .row, .paper):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--sign); }
-.bar :where(.btn):focus-visible { outline-color: var(--sign); box-shadow: none; }
+.btn:focus-visible, button.file:focus-visible, button.row:focus-visible, .paper:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--sign); }
+.bar .btn:focus-visible { outline-color: var(--sign); box-shadow: none; }
 
 /* --------------------------------------------------------------- desk */
 .desk {
