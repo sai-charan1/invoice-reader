@@ -110,7 +110,11 @@ def test_narrow_screen_stacks_without_sideways_scroll(page: Page) -> None:
 
 def test_keyboard_focus_ring_is_visible(page: Page) -> None:
     page.get_by_role("button", name="Read a sample invoice").click()
-    page.locator(".row", has_text="Total").first.focus()
+    page.locator("button.file").first.focus()
+    for _ in range(10):
+        page.keyboard.press("Tab")
+        if page.evaluate("() => document.activeElement.classList.contains('row')"):
+            break
     ring = page.evaluate(
         "() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, s.boxShadow]; }"
     )
