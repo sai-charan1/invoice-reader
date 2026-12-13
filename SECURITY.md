@@ -15,4 +15,4 @@ There is no login. Run it on a private network or behind your own authentication
 
 ## Reporting a problem
 
-Open a private security advisory on the repository, or email saicharansripada5@gmail.com. Please do not post files containing real customer data.
+Open a private security advisory at <https://github.com/sai-charan1/invoice-reader/security/advisories/new>, or email saicharansripada5@gmail.com. Please do not post files containing real customer data.

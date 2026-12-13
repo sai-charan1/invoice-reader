@@ -334,7 +334,7 @@ function renderLedger() {
   if (reasons.length || d.checked) top.append(toggle);
   root.append(top);
   if (reasons.length) root.append(el("ul", { class: "checks" }, ...reasons.map((t) => el("li", { text: t }))));
-  else root.append(el("p", { class: "ok-line", text: d.total != null && d.items.length ? "Read cleanly, and the charge lines match the total." : "Nothing needs checking." }));
+  else if (status !== "review") root.append(el("p", { class: "ok-line", text: d.total != null && d.items.length ? "Read cleanly, and the charge lines match the total." : "Nothing needs checking." }));
 
   root.append(matchPanel(d, r));
 

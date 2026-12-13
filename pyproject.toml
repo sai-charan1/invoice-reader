@@ -5,10 +5,11 @@ build-backend = "hatchling.build"
 [project]
 name = "freight-invoice-reader"
 dynamic = ["version"]
-description = "Reads carrier invoices and rate confirmations and shows which line each value came from."
+description = "Reads carrier invoices and rate confirmations, checks each invoice against its rate confirmation, and shows which line each value came from."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+keywords = ["freight", "invoice", "rate-confirmation", "audit", "ocr", "logistics"]
 authors = [{ name = "Sai Charan Sripada" }]
 dependencies = [
   "fastapi>=0.110",
@@ -19,6 +20,11 @@ dependencies = [
   "pdfplumber>=0.11",
   "openpyxl>=3.1",
 ]
+
+[project.urls]
+Homepage = "https://github.com/sai-charan1/invoice-reader"
+Issues = "https://github.com/sai-charan1/invoice-reader/issues"
+Changelog = "https://github.com/sai-charan1/invoice-reader/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [
