@@ -8,6 +8,7 @@
 - "Mark as checked", file filter, batch summary, remove with undo, copy a note to the carrier, due date countdown, J and K navigation.
 - CSV export, and match, difference and "checked" columns in the spreadsheet.
 - Large drops are sent in batches instead of being refused.
+- Fixed: the e2e extra now includes the accessibility scanner, and unit-test runs no longer collect browser tests.
 - Fixed: an invoice marked for review no longer also says it was read cleanly.
 - Fixed: keyboard focus ring was invisible; line numbers and stamps had low contrast.
 - 90 backend tests and 33 browser tests, including an accessibility scan.

@@ -11,10 +11,10 @@ type:
 	mypy src
 
 test:
-	pytest -m "not e2e"
+	pytest --ignore=tests/e2e
 
 cov:
-	pytest -m "not e2e" --cov=freight_invoice_reader --cov-report=term-missing
+	pytest --ignore=tests/e2e --cov=freight_invoice_reader --cov-report=term-missing
 
 e2e:
 	playwright install chromium

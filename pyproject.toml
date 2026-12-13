@@ -37,7 +37,7 @@ dev = [
   "mypy>=1.10",
   "types-openpyxl",
 ]
-e2e = ["playwright>=1.44"]
+e2e = ["playwright>=1.44", "axe-playwright-python>=0.1.4"]
 
 [project.scripts]
 freight-invoice-reader = "freight_invoice_reader.cli:main"
