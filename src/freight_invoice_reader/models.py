@@ -25,6 +25,8 @@ class Found(BaseModel):
     page: int
     line: int
     text: str
+    # True when a person changed the value after it was read.
+    edited: bool = False
 
 
 class Item(BaseModel):
@@ -35,6 +37,7 @@ class Item(BaseModel):
     page: int
     line: int
     text: str
+    edited: bool = False
 
 
 class Document(BaseModel):
@@ -50,6 +53,8 @@ class Document(BaseModel):
     warnings: list[str] = Field(default_factory=list)
     # Plain information that does not mark the document.
     notes: list[str] = Field(default_factory=list)
+    # Set by a person who has looked at the document and accepts it as it stands.
+    checked: bool = False
 
     @computed_field  # type: ignore[prop-decorator]
     @property

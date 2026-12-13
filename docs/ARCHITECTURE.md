@@ -14,11 +14,17 @@ parse/document.py    decide invoice or rate confirmation, run the field rules, r
    |-- items.py      charge lines
    |-- money.py, dates.py
    v
+review.py            batch checks: rate confirmation match, duplicates (needs several documents)
+   |
 models.Document      fields (each with page and line), items, warnings, notes, status
    |
    |-- export/xlsx.py   workbook, with a guard against spreadsheet formulas
    `-- api/app.py       FastAPI; serves the UI from api/static
 ```
+
+## How matching works
+
+An invoice and a rate confirmation match when they share a load, PRO, BOL or PO number (compared without punctuation or case, at least three characters). The difference is billed minus agreed. For an overbilled invoice, charges that look like extras (detention, lumper, layover, TONU and similar) and are not also on the rate confirmation at the same amount are listed, with how much of the difference they explain. Two invoices are possible duplicates if they share an invoice number (and vendor, when both are known), or share a reference number and a total.
 
 ## Rules
 

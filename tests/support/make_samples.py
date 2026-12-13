@@ -141,6 +141,38 @@ EXTRA = {
         "Fuel $232.50",
         "Total Carrier Pay: $1,682.50",
     ],
+    "nodate": ["Delta Haul Co", "Invoice Number 3302", "Linehaul $700.00", "Total Due $700.00"],
+    # An invoice for the load on "ratecon" that bills detention the rate confirmation does not have.
+    "over": [
+        "Summit Haul Transport Inc.",
+        "INVOICE",
+        "Invoice No: SH-20531",
+        "Invoice Date: 12/05/2026",
+        "Due Date: 01/04/2027",
+        "Load #: RL-884102",
+        "Linehaul $1,450.00",
+        "Fuel surcharge $232.50",
+        "Detention (2 hrs) $150.00",
+        "Total Due $1,832.50",
+    ],
+    # A second rate confirmation, and an invoice that bills exactly what it agreed.
+    "ratecon2": [
+        "Redline Logistics LLC",
+        "RATE CONFIRMATION",
+        "Load #: RL-770031",
+        "Carrier: Lone Star Carriers",
+        "Linehaul $900.00",
+        "Total Carrier Pay: $900.00",
+    ],
+    "exact": [
+        "Lone Star Carriers",
+        "INVOICE",
+        "Invoice No: LS-4410",
+        "Invoice Date: 12/06/2026",
+        "Load #: RL-770031",
+        "Linehaul $900.00",
+        "Total Due $900.00",
+    ],
 }
 
 

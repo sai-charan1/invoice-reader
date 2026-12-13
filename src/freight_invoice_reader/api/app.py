@@ -7,7 +7,7 @@ import time
 import uuid
 from collections.abc import Awaitable, Callable
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -17,10 +17,12 @@ from starlette.concurrency import run_in_threadpool
 from .. import __version__
 from ..config import Settings, get_settings
 from ..errors import FileTooLarge, OcrUnavailable, ReaderError
-from ..export.xlsx import workbook_bytes
+from ..export.xlsx import csv_bytes, workbook_bytes
 from ..extract import ocr
+from ..parse.document import recheck
+from ..review import review_batch
 from ..service import read_bytes, read_path
-from .schemas import ExportRequest, ExtractResponse, FileError, Health
+from .schemas import ExportRequest, ExtractResponse, FileError, Health, ReviewRequest, ReviewResponse
 
 STATIC = Path(__file__).parent / "static"
 SAMPLE = Path(__file__).parent.parent / "sample" / "sample-invoice.pdf"
@@ -67,7 +69,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/api/v1/health", response_model=Health)
     async def health() -> Health:
-        return Health(version=__version__, ocr_available=ocr.available())
+        return Health(
+            version=__version__, ocr_available=ocr.available(), max_files=cfg.max_files, max_upload_mb=cfg.max_upload_mb
+        )
 
     @app.post("/api/v1/extract", response_model=ExtractResponse)
     async def extract(
@@ -93,9 +97,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         doc.filename = "sample-invoice.pdf"
         return ExtractResponse(documents=[doc])
 
+    @app.post("/api/v1/review", response_model=ReviewResponse)
+    async def review(body: ReviewRequest) -> ReviewResponse:
+        """Re-check documents after an edit and compare them with each other."""
+        docs = [recheck(d) for d in body.documents]
+        return ReviewResponse(documents=docs, reviews=review_batch(docs))
+
     @app.post("/api/v1/export")
-    async def export(body: ExportRequest) -> Response:
-        data = await run_in_threadpool(workbook_bytes, body.documents)
+    async def export(body: ExportRequest, format: Literal["xlsx", "csv"] = "xlsx") -> Response:
+        docs = [recheck(d) for d in body.documents]
+        if format == "csv":
+            return Response(
+                csv_bytes(docs),
+                media_type="text/csv; charset=utf-8",
+                headers={"Content-Disposition": 'attachment; filename="invoices.csv"'},
+            )
+        data = await run_in_threadpool(workbook_bytes, docs)
         return Response(data, media_type=XLSX, headers={"Content-Disposition": 'attachment; filename="invoices.xlsx"'})
 
     @app.get("/", include_in_schema=False)

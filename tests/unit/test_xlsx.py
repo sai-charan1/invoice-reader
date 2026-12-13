@@ -16,8 +16,10 @@ def test_three_sheets_and_status(samples: dict[str, Path]) -> None:
     assert wb.sheetnames == ["Invoices", "Charge lines", "Where each value came from"]
     rows = list(wb["Invoices"].iter_rows(min_row=2, values_only=True))
     assert rows[0][0] == "style_b.pdf"
-    assert rows[0][-2] == "OK"
-    assert rows[1][-2] == "Review"
+    cols = [c.value for c in wb["Invoices"][1]]
+    status = cols.index("Status")
+    assert rows[0][status] == "OK"
+    assert rows[1][status] == "Review"
     src = [
         r
         for r in wb["Where each value came from"].iter_rows(min_row=2, values_only=True)

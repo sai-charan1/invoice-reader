@@ -53,3 +53,10 @@ def _check(doc: Document) -> None:
         doc.warnings.append("No charge lines found.")
     if doc.method == "ocr":
         doc.warnings.append("Read from a scan (OCR); check digits against the page.")
+
+
+def recheck(doc: Document) -> Document:
+    """Work out the warnings again from the document as it now stands, for example after an edit."""
+    doc.warnings = []
+    _check(doc)
+    return doc
